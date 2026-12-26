@@ -1,0 +1,45 @@
+/* =========================================
+   1. Variables & Styles Généraux
+   ========================================= */
+:root {
+  --transition-speed: 0.25s;
+  --card-radius: 10px;
+  --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* =========================================
+   2. Composants Portfolio & Boutique (BEM)
+   ========================================= */
+.portfolio-card,
+.store-product {
+  height: 100%;
+  border-radius: var(--card-radius);
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.portfolio-card:hover,
+.store-product:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.store-product img {
+  object-fit: contain;
+  padding: 0.75rem;
+  background-color: #ffffff;
+  border-radius: var(--card-radius) var(--card-radius) 0 0;
+}
+
+/* Composant Panier */
+.cart-summary_item {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cart-summary_item:last-of-type {
+  border-bottom: none;
+}
