@@ -16,9 +16,12 @@ html {
    ========================================= */
 .portfolio-card,
 .store-product {
-  height: 100%;
   border-radius: var(--card-radius);
   transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.store-product {
+  height: 100%;
 }
 
 .portfolio-card:hover,
