@@ -5,6 +5,224 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechStore Kélibia | Online Store</title>
   <link rel="stylesheet" href="https://jsdelivr.net">
-  <link rel="stylesheet" href="https://cloudflare.com">
   <link rel="stylesheet" href="style.css">
 </head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar is-primary" role="navigation" aria-label="main navigation">
+    <div class="container">
+      <div class="navbar-brand">
+        <a class="navbar-item has-text-weight-bold is-size-5" href="index.html">
+          Maha Ghdifi
+        </a>
+      </div>
+      <div class="navbar-menu is-active">
+        <div class="navbar-end">
+          <a class="navbar-item" href="index.html">Portfolio / CV</a>
+          <a class="navbar-item is-active" href="store.html">Projet Online Store</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Bannière Boutique -->
+  <section class="hero is-small is-link">
+    <div class="hero-body">
+      <div class="container">
+        <h1 class="title">TechStore — Boutique High-Tech</h1>
+        <h2 class="subtitle">Smartphones, PC Gamers, Tablettes & Accessoires</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenu Principal : Catalogue + Panier + Checkout Form -->
+  <section class="section">
+    <div class="container">
+      <div class="columns is-variable is-5">
+
+        <!-- Grille des 9 Produits (8 colonnes) -->
+        <div class="column is-8">
+          <h3 class="title is-4">Catalogue Produits (9 articles)</h3>
+          <div class="columns is-multiline">
+
+            <!-- Produit 1 -->
+            <div class="column is-4">
+              <div class="card store-product">
+                <div class="card-image">
+                  <figure class="image is-4by3">
+                    <img src="earbuds.png" alt="Écouteurs Bluetooth">
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <p class="title is-6 mb-1">Écouteurs Bluetooth</p>
+                  <span class="tag is-success is-light has-text-weight-bold mb-2">75 TND</span>
+                  <p class="content is-small">Boîtier de charge rapide et son stéréo sans fil.</p>
+                  <button type="button" class="button is-primary is-small is-fullwidth">Ajouter au panier</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 2 -->
+            <div class="column is-4">
+              <div class="card store-product">
+                <div class="card-image">
+                  <figure class="image is-4by3">
+                    <img src="phone-classic.png" alt="Téléphone Honor Choice">
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <p class="title is-6 mb-1">Honor Choice Classic</p>
+                  <span class="tag is-success is-light has-text-weight-bold mb-2">89 TND</span>
+                  <p class="content is-small">Double SIM, lampe torche intégrée et autonomie longue durée.</p>
+                  <button type="button" class="button is-primary is-small is-fullwidth">Ajouter au panier</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 3 -->
+            <div class="column is-4">
+              <div class="card store-product">
+                <div class="card-image">
+                  <figure class="image is-4by3">
+                    <img src="smartphone.png" alt="Smartphone Honor">
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <p class="title is-6 mb-1">Smartphone Honor</p>
+                  <span class="tag is-success is-light has-text-weight-bold mb-2">549 TND</span>
+                  <p class="content is-small">Écran HD+ 6.7", triple capteur photo et 128 Go de stockage.</p>
+                  <button type="button" class="button is-primary is-small is-fullwidth">Ajouter au panier</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 4 -->
+            <div class="column is-4">
+              <div class="card store-product">
+                <div class="card-image">
+                  <figure class="image is-4by3">
+                    <img src="tablet.png" alt="Tablette HD">
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <p class="title is-6 mb-1">Tablette HD 10.1"</p>
+                  <span class="tag is-success is-light has-text-weight-bold mb-2">420 TND</span>
+                  <p class="content is-small">Livrée avec étui support, idéale pour les études et le multimédia.</p>
+                  <button type="button" class="button is-primary is-small is-fullwidth">Ajouter au panier</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 5 -->
+            <div class="column is-4">
+              <div class="card store-product">
+                <div class="card-image">
+                  <figure class="image is-4by3">
+                    <img src="headphones.png" alt="Casque JBL">
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <p class="title is-6 mb-1">Casque JBL Sans Fil</p>
+                  <span class="tag is-success is-light has-text-weight-bold mb-2">165 TND</span>
+                  <p class="content is-small">Son Pure Bass, léger, pliable et micro intégré.</p>
+                  <button type="button" class="button is-primary is-small is-fullwidth">Ajouter au panier</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 6 -->
+            <div class="column is-4">
+              <div class="card store-product">
+                <div class="card-image">
+                  <figure class="image is-4by3">
+                    <img src="pc-pack.png" alt="PC Gamer + Pack">
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <p class="title is-6 mb-1">PC Gamer + Pack Offert</p>
+                  <span class="tag is-success is-light has-text-weight-bold mb-2">1 890 TND</span>
+                  <p class="content is-small">Tour RGB + Pack clavier et souris Cooler Master Devastator-3.</p>
+                  <button type="button" class="button is-primary is-small is-fullwidth">Ajouter au panier</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 7 -->
+            <div class="column is-4">
+              <div class="card store-product">
+                <div class="card-image">
+                  <figure class="image is-4by3">
+                    <img src="pc-gamer.png" alt="PC Gamer RGB">
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <p class="title is-6 mb-1">PC Gamer RGB</p>
+                  <span class="tag is-success is-light has-text-weight-bold mb-2">1 650 TND</span>
+                  <p class="content is-small">Boîtier vitré avec ventilation LED haute performance.</p>
+                  <button type="button" class="button is-primary is-small is-fullwidth">Ajouter au panier</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 8 -->
+            <div class="column is-4">
+              <div class="card store-product">
+                <div class="card-image">
+                  <figure class="image is-4by3">
+                    <img src="keyboard.png" alt="Clavier Mécanique RGB">
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <p class="title is-6 mb-1">Clavier Mécanique 60%</p>
+                  <span class="tag is-success is-light has-text-weight-bold mb-2">135 TND</span>
+                  <p class="content is-small">Clavier compact rétroéclairé RGB, mode filaire et Bluetooth.</p>
+                  <button type="button" class="button is-primary is-small is-fullwidth">Ajouter au panier</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Produit 9 -->
+            <div class="column is-4">
+              <div class="card store-product">
+                <div class="card-image">
+                  <figure class="image is-4by3">
+                    <img src="pc-aio.png" alt="PC All-in-One">
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <p class="title is-6 mb-1">PC All-in-One Pro</p>
+                  <span class="tag is-success is-light has-text-weight-bold mb-2">2 150 TND</span>
+                  <p class="content is-small">Écran Full HD avec caméra intégrée, clavier et souris inclus.</p>
+                  <button type="button" class="button is-primary is-small is-fullwidth">Ajouter au panier</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Colonne Droite : Panier & Formulaire de Commande (4 colonnes) -->
+        <div class="column is-4">
+
+          <!-- Shopping Cart -->
+          <div class="box cart-summary">
+            <h3 class="title is-5">Votre Panier (2 articles)</h3>
+            <div class="cart-summary_item is-flex is-justify-content-space-between">
+              <span>Casque JBL Sans Fil</span>
+              <strong>165 TND</strong>
+            </div>
+            <div class="cart-summary_item is-flex is-justify-content-space-between">
+              <span>Clavier Mécanique 60%</span>
+              <strong>135 TND</strong>
+            </div>
+            <hr>
+            <div class="is-flex is-justify-content-space-between is-size-5">
+              <span>Total :</span>
+              <strong class="has-text-primary">300 TND</strong>
+            </div>
+          </div>
+
+          <!-- Checkout Form -->
+          <div class="box">
+
