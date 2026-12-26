@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TechStore Kélibia | Online Store</title>
-  <link rel="stylesheet" href="https://jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -209,3 +209,142 @@
           <div class="box cart-summary">
             <div class="is-flex is-justify-content-space-between is-align-items-center mb-3">
               <h3 class="title is-5 mb-0">Votre Panier (<span id="cart-count">0</span>)</h3>
+              <button type="button" id="clear-cart" class="button is-small is-danger is-light">Vider</button>
+            </div>
+            <div id="cart-items">
+              <p class="has-text-grey is-size-7">Votre panier est vide. Cliquez sur "Ajouter au panier".</p>
+            </div>
+            <hr>
+            <div class="is-flex is-justify-content-space-between is-size-5">
+              <span>Total :</span>
+              <strong class="has-text-primary"><span id="cart-total">0</span> TND</strong>
+            </div>
+          </div>
+
+          <!-- Checkout Form -->
+          <div class="box">
+            <h3 class="title is-5">Finaliser la Commande</h3>
+            <form id="checkout-form">
+              <div class="field">
+                <label class="label">Nom complet</label>
+                <div class="control">
+                  <input class="input" type="text" placeholder="Ex : Maha Ghdifi" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label">Adresse Email</label>
+                <div class="control">
+                  <input class="input" type="email" placeholder="Ex : mahaghdifi06@gmail.com" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label">Adresse de livraison</label>
+                <div class="control">
+                  <textarea class="textarea" rows="2" placeholder="Rue, Kélibia 8090" required></textarea>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="label">Mode de paiement</label>
+                <div class="control">
+                  <div class="select is-fullwidth">
+                    <select>
+                      <option>Paiement à la livraison</option>
+                      <option>Carte Bancaire</option>
+                      <option>Carte e-Dinar</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field mt-4">
+                <button type="submit" class="button is-success is-fullwidth has-text-weight-bold">
+                  Confirmer la commande
+                </button>
+              </div>
+            </form>
+            <div id="order-message" class="notification is-success is-light mt-3 is-hidden">
+              Merci ! Votre commande a été enregistrée avec succès.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="content has-text-centered">
+      <p><strong>Projet Online Store</strong> — <a href="index.html">Retour vers le Portfolio de Maha Ghdifi</a></p>
+    </div>
+  </footer>
+
+  <!-- Script Panier Dynamique -->
+  <script>
+    const cart = [];
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartTotalEl = document.getElementById('cart-total');
+    const cartCountEl = document.getElementById('cart-count');
+
+    function renderCart() {
+      cartCountEl.textContent = cart.length;
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p class="has-text-grey is-size-7">Votre panier est vide. Cliquez sur "Ajouter au panier".</p>';
+        cartTotalEl.textContent = '0';
+        return;
+      }
+
+      let total = 0;
+      cartItemsContainer.innerHTML = cart.map((item, index) => {
+        total += item.price;
+        return `
+          <div class="cart-summary_item is-flex is-justify-content-space-between is-align-items-center">
+            <span class="is-size-7">${item.name}</span>
+            <div>
+              <strong class="is-size-7 mr-2">${item.price} TND</strong>
+              <button type="button" class="delete is-small" onclick="removeItem(${index})"></button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      cartTotalEl.textContent = total;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    document.querySelectorAll('.btn-add').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.getAttribute('data-name');
+        const price = Number(btn.getAttribute('data-price'));
+        cart.push({ name, price });
+        renderCart();
+      });
+    });
+
+    document.getElementById('clear-cart').addEventListener('click', () => {
+      cart.length = 0;
+      renderCart();
+    });
+
+    document.getElementById('checkout-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert('Veuillez ajouter au moins un produit au panier !');
+        return;
+      }
+      document.getElementById('order-message').classList.remove('is-hidden');
+      cart.length = 0;
+      renderCart();
+      e.target.reset();
+    });
+  </script>
+
+</body>
+</html>
